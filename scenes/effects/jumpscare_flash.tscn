@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="//uid=jumpscare_flash"]
+
+[ext_resource type="Script" path="res://scenes/effects/jumpscare_flash.gd" id="1"]
+
+[node name="JumpscareFlash" type="ColorRect"]
+script = ExtResource("1")
+anchors_preset = 15
+color = Color(1, 1, 1, 0)
+visible = false
+mouse_filter = 0

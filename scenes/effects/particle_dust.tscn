@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="//uid=particle_dust"]
+
+[ext_resource type="Script" path="res://scenes/effects/particle_dust.gd" id="1"]
+
+[node name="ParticleDust" type="GpuParticles2D"]
+script = ExtResource("1")
+emitting = false
+one_shot = true
+amount = 30
+lifetime = 1.5
+explosiveness = 1.0
+speed = 40.0
+speed_random = 0.5
+scale = 0.5
+scale_random = 0.3
+gravity = Vector2(0, 80)
+direction = Vector2(0, -1)
+spread = 180
+initial_color = Color(0.5, 0.4, 0.5, 0.6)
+color_ramp = ExtResource("2")
+
+[resource type="Gradient" id="2"]
+colors = PackedColorArray(0.5, 0.4, 0.5, 0.6, 0.3, 0.2, 0.3, 0.3, 0.1, 0.08, 0.1, 0.0)
+offsets = PackedFloat32Array(0, 0.5, 1)

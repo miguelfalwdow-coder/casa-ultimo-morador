@@ -1,0 +1,141 @@
+[gd_scene load_steps=4 format=3 uid="//uid=document_viewer"]
+
+[ext_resource type="Script" path="res://scenes/ui/document_viewer.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/ui/narrative_text.gd" id="2"]
+
+[node name="DocumentViewer" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.9)
+
+[node name="PaperContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+
+[node name="PaperContainer/Paper" type="Panel" parent="PaperContainer"]
+custom_styles/panel = ExtResource("3")
+size = Vector2(800, 1000)
+
+[node name="PaperContainer/Paper/Content" type="VBoxContainer" parent="PaperContainer/Paper"]
+anchors_preset = 15
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 750.0
+offset_bottom = 950.0
+theme_override_constants/separation = 20
+
+[node name="PaperContainer/Paper/Content/Title" type="Label" parent="PaperContainer/Paper/Content"]
+text = "DOCUMENTO"
+horizontal_alignment = 1
+font_size = 32
+font_color = Color(0.15, 0.1, 0.15, 1)
+autowrap_mode = 1
+
+[node name="PaperContainer/Paper/Content/Date" type="Label" parent="PaperContainer/Paper/Content"]
+text = "Data desconhecida"
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.4, 0.3, 0.4, 1)
+
+[node name="PaperContainer/Paper/Content/Separator1" type="HSeparator" parent="PaperContainer/Paper/Content"]
+
+[node name="PaperContainer/Paper/Content/Body" type="RichTextLabel" parent="PaperContainer/Paper/Content"]
+custom_styles/normal = ExtResource("4")
+font_size = 20
+font_color = Color(0.2, 0.15, 0.2, 1)
+autowrap_mode = 1
+vertical_scroll_mode = 1
+fit_content = true
+scroll_active = 0
+scroll_follow = false
+scroll_following_speed = 100.0
+
+[node name="PaperContainer/Paper/Content/Separator2" type="HSeparator" parent="PaperContainer/Paper/Content"]
+
+[node name="PaperContainer/Paper/Content/Author" type="Label" parent="PaperContainer/Paper/Content"]
+text = "- Elias"
+horizontal_alignment = 1
+font_size = 18
+font_color = Color(0.3, 0.2, 0.3, 1)
+font_italic = true
+
+[node name="CloseButton" type="Button" parent="."]
+anchors_preset = 13
+offset_left = 590.0
+offset_top = 50.0
+offset_right = 690.0
+offset_bottom = 100.0
+text = "FECHAR [ESC]"
+focus_mode = 2
+custom_styles/normal = ExtResource("5")
+custom_styles/hover = ExtResource("6")
+custom_styles/pressed = ExtResource("7")
+
+[node name="PageTurnSound" type="AudioStreamPlayer" parent="."]
+bus = "SFX"
+stream = ExtResource("8")
+
+[resource type="StyleBoxFlat" id="3"]
+bg_color = Color(0.95, 0.92, 0.88, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.5, 0.4, 0.5, 0.3)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_offset = Vector2(0, 5)
+shadow_size = 10
+
+[resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 0
+border_width_top = 0
+border_width_right = 0
+border_width_left = 0
+
+[resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.2, 0.1, 0.2, 0.8)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.3, 0.5, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.3, 0.15, 0.3, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.4, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.15, 0.08, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.2, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="AudioStreamOGGVorbis" id="8"]
+# page_turn.ogg
+data = PoolByteArray()

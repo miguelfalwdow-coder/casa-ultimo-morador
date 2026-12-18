@@ -1,0 +1,193 @@
+[gd_scene load_steps=5 format=3 uid="//uid=main_menu"]
+
+[ext_resource type="Script" path="res://autoloads/GameManager.gd" id="1"]
+[ext_resource type="Script" path="res://autoloads/AudioManager.gd" id="2"]
+[ext_resource type="Script" path="res://autoloads/SceneManager.gd" id="3"]
+[ext_resource type="Script" path="res://scenes/ui/main_menu_ui.gd" id="4"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("4")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("5")
+scale = Vector2(1.5, 1.5)
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.6)
+
+[node name="TitleContainer" type="VBoxContainer" parent="."]
+anchors_preset = 9
+offset_left = 200.0
+offset_top = 100.0
+offset_right = 1080.0
+offset_bottom = 300.0
+
+[node name="GameTitle" type="Label" parent="TitleContainer"]
+text = "A CASA DO ÚLTIMO MORADOR"
+horizontal_alignment = 1
+autowrap_mode = 1
+font_size = 48
+font_color = Color(0.95, 0.9, 0.85, 1)
+theme_override_font_sizes/title = 48
+
+[node name="Subtitle" type="Label" parent="TitleContainer"]
+text = "O Segredo de Elias"
+horizontal_alignment = 1
+font_size = 24
+font_color = Color(0.8, 0.7, 0.6, 0.9)
+
+[node name="MenuContainer" type="VBoxContainer" parent="."]
+anchors_preset = 9
+offset_left = 400.0
+offset_top = 300.0
+offset_right = 880.0
+offset_bottom = 600.0
+theme_override_constants/separation = 15
+
+[node name="BtnNewGame" type="Button" parent="MenuContainer"]
+text = "NOVO JOGO"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+
+[node name="BtnContinue" type="Button" parent="MenuContainer"]
+text = "CONTINUAR"
+focus_mode = 2
+disabled = true
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+custom_styles/disabled = ExtResource("9")
+
+[node name="BtnSettings" type="Button" parent="MenuContainer"]
+text = "CONFIGURAÇÕES"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+
+[node name="BtnCredits" type="Button" parent="MenuContainer"]
+text = "CRÉDITOS"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+
+[node name="BtnQuit" type="Button" parent="MenuContainer"]
+text = "SAIR"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+
+[node name="VersionLabel" type="Label" parent="."]
+anchors_preset = 12
+offset_left = 20.0
+offset_top = 680.0
+offset_right = 300.0
+offset_bottom = 700.0
+text = "v1.0.0"
+horizontal_alignment = 0
+font_size = 14
+font_color = Color(0.5, 0.4, 0.4, 0.7)
+
+[node name="AtmospherePlayer" type="AudioStreamPlayer" parent="."]
+bus = "Music"
+autoplay = false
+stream = ExtResource("10")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+bus = "SFX"
+stream = ExtResource("11")
+
+[node name="AmbientPlayer" type="AudioStreamPlayer" parent="."]
+bus = "Ambient"
+autoplay = false
+stream = ExtResource("12")
+
+[node name="SaveCheckTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[resource type="Texture2D" id="5"]
+# Placeholder - será substituído por sprite real
+width = 1280
+height = 720
+format = 3
+data = PoolByteArray()
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.1, 0.05, 0.1, 0.85)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.2, 0.4, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 3)
+shadow_size = 6
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.2, 0.1, 0.2, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.4, 0.7, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_enabled = true
+shadow_color = Color(0.7, 0.3, 0.7, 0.4)
+shadow_offset = Vector2(0, 4)
+shadow_size = 10
+
+[resource type="StyleBoxFlat" id="8"]
+bg_color = Color(0.15, 0.08, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.3, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_offset = Vector2(0, 1)
+shadow_size = 2
+
+[resource type="StyleBoxFlat" id="9"]
+bg_color = Color(0.08, 0.04, 0.08, 0.5)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.2, 0.1, 0.2, 0.3)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="AudioStreamOGGVorbis" id="10"]
+# main_menu_music.ogg
+data = PoolByteArray()
+
+[resource type="AudioStreamOGGVorbis" id="11"]
+# ui_click.ogg
+data = PoolByteArray()
+
+[resource type="AudioStreamOGGVorbis" id="12"]
+# house_idle.ogg
+data = PoolByteArray()

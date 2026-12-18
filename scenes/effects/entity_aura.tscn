@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="//uid=entity_aura"]
+
+[node name="EntityAura" type="GpuParticles2D"]
+emitting = true
+amount = 20
+lifetime = 3.0
+explosiveness = 0.1
+speed = 5.0
+speed_random = 0.5
+scale = 1.0
+scale_random = 0.3
+gravity = Vector2(0, -10)
+direction = Vector2(0, -1)
+spread = 180
+initial_color = Color(0.4, 0.1, 0.5, 0.3)
+color_ramp = ExtResource("1")
+
+[resource type="Gradient" id="1"]
+colors = PackedColorArray(0.4, 0.1, 0.5, 0.3, 0.2, 0.05, 0.3, 0.2, 0.1, 0.02, 0.15, 0.0)
+offsets = PackedFloat32Array(0, 0.5, 1)

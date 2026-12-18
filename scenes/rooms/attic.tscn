@@ -1,0 +1,280 @@
+[gd_scene load_steps=5 format=3 uid="//uid=attic_room"]
+
+[ext_resource type="Script" path="res://scripts/rooms/attic.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/furniture_interactable.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/puzzle_mechanism.tscn" id="4"]
+
+[node name="AtticRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Floor" type="TileMap" parent="."]
+z_index = -50
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Walls" type="TileMap" parent="."]
+z_index = -10
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Furniture" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Furniture/OldBed" type="Sprite2D" parent="Furniture"]
+position = Vector2(-100, 20)
+texture = ExtResource("6")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Trunk" type="Sprite2D" parent="Furniture"]
+position = Vector2(100, -50)
+texture = ExtResource("7")
+scale = Vector2(2, 2)
+
+[node name="Furniture/DeskOld" type="Sprite2D" parent="Furniture"]
+position = Vector2(0, -60)
+texture = ExtResource("8")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Telescope" type="Sprite2D" parent="Furniture"]
+position = Vector2(150, 60)
+texture = ExtResource("9")
+scale = Vector2(2, 2)
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Decorations/Boxes" type="Sprite2D" parent="Decorations"]
+position = Vector2(-150, -80)
+texture = ExtResource("10")
+scale = Vector2(2, 2)
+
+[node name="Decorations/WebsAttic" type="Sprite2D" parent="Decorations"]
+position = Vector2(150, -80)
+texture = ExtResource("11")
+scale = Vector2(2, 2)
+
+[node name="Decorations/DustSheets" type="Sprite2D" parent="Decorations"]
+position = Vector2(-80, 60)
+texture = ExtResource("12")
+scale = Vector2(1.5, 1.5)
+
+[node name="Interactables" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Interactables/DeskDiaryFinal" type="Area2D" parent="Interactables"]
+position = Vector2(0, -40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/DeskDiaryFinal/CollisionShape2D" type="CollisionShape2D" parent="Interactables/DeskDiaryFinal"]
+shape = ExtResource("13")
+
+[node name="Interactables/DeskDiaryFinal/Sprite" type="AnimatedSprite2D" parent="Interactables/DeskDiaryFinal"]
+texture = ExtResource("14")
+scale = Vector2(1.3, 1.3)
+
+[node name="Interactables/HistoryDoc" type="Area2D" parent="Interactables"]
+position = Vector2(-100, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/HistoryDoc/CollisionShape2D" type="CollisionShape2D" parent="Interactables/HistoryDoc"]
+shape = ExtResource("13")
+
+[node name="Interactables/HistoryDoc/Sprite" type="AnimatedSprite2D" parent="Interactables/HistoryDoc"]
+texture = ExtResource("15")
+scale = Vector2(1.2, 1.2)
+
+[node name="Interactables/EntityOrigin" type="Area2D" parent="Interactables"]
+position = Vector2(-150, 40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/EntityOrigin/CollisionShape2D" type="CollisionShape2D" parent="Interactables/EntityOrigin"]
+shape = ExtResource(13)
+
+[node name="Interactables/EntityOrigin/Sprite" type="AnimatedSprite2D" parent="Interactables/EntityOrigin"]
+texture = ExtResource("16")
+scale = Vector2(1.2, 1.2)
+visible = false
+
+[node name="Interactables/TrunkInteract" type="Area2D" parent="Interactables"]
+position = Vector2(100, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/TrunkInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/TrunkInteract"]
+shape = ExtResource("17")
+
+[node name="Interactables/AtticKey" type="Area2D" parent="Interactables"]
+position = Vector2(100, 10)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/AtticKey/CollisionShape2D" type="CollisionShape2D" parent="Interactables/AtticKey"]
+shape = ExtResource("13")
+
+[node name="Interactables/AtticKey/Sprite" type="AnimatedSprite2D" parent="Interactables/AtticKey"]
+texture = ExtResource("18")
+scale = Vector2(1.5, 1.5)
+visible = false
+
+[node name="Interactables/TelescopeInteract" type="Area2D" parent="Interactables"]
+position = Vector2(150, 80)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/TelescopeInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/TelescopeInteract"]
+shape = ExtResource("19")
+
+[node name="Interactables/MasterKey" type="Area2D" parent="Interactables"]
+position = Vector2(150, 100)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/MasterKey/CollisionShape2D" type="CollisionShape2D" parent="Interactables/MasterKey"]
+shape = ExtResource("13")
+
+[node name="Interactables/MasterKey/Sprite" type="AnimatedSprite2D" parent="Interactables/MasterKey"]
+texture = ExtResource("20")
+scale = Vector2(1.5, 1.5)
+visible = false
+
+[node name="Interactables/HiddenCompartment" type="Area2D" parent="Interactables"]
+position = Vector2(-150, -60)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/HiddenCompartment/CollisionShape2D" type="CollisionShape2D" parent="Interactables/HiddenCompartment"]
+shape = ExtResource("21")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Lighting/AmbientLight" type="Light2D" parent="Lighting"]
+position = Vector2(0, 0)
+energy = 0.2
+range = 450.0
+color = Color(0.4, 0.35, 0.45, 1)
+
+[node name="Lighting/AtticWindow" type="Light2D" parent="Lighting"]
+position = Vector2(0, -120)
+energy = 0.3
+range = 300.0
+color = Color(0.3, 0.3, 0.5, 1)
+texture = ExtResource("22")
+enabled = true
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Triggers/ToHallway1" type="Area2D" parent="Triggers"]
+position = Vector2(0, 120)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToHallway1/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToHallway1"]
+shape = ExtResource("23")
+
+[node name="Triggers/ToHiddenAttic" type="Area2D" parent="Triggers"]
+position = Vector2(-180, 0)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToHiddenAttic/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToHiddenAttic"]
+shape = ExtResource("24")
+
+[node name="Triggers/ToObservatory" type="Area2D" parent="Triggers"]
+position = Vector2(180, 60)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToObservatory/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToObservatory"]
+shape = ExtResource("24")
+
+[resource type="TileSet" id="5"]
+# TileSet placeholder
+
+[resource type="Texture2D" id="6"]
+# Old bed texture
+
+[resource type="Texture2D" id="7"]
+# Trunk texture
+
+[resource type="Texture2D" id="8"]
+# Old desk texture
+
+[resource type="Texture2D" id="9"]
+# Telescope texture
+
+[resource type="Texture2D" id="10"]
+# Boxes texture
+
+[resource type="Texture2D" id="11"]
+# Webs texture
+
+[resource type="Texture2D" id="12"]
+# Dust sheets texture
+
+[resource type="CircleShape2D" id="13"]
+radius = 24.0
+
+[resource type="Texture2D" id="14"]
+# Final diary texture
+
+[resource type="Texture2D" id="15"]
+# History doc texture
+
+[resource type="Texture2D" id="16"]
+# Entity origin texture
+
+[resource type="RectangleShape2D" id="17"]
+x = 60.0
+y = 60.0
+
+[resource type="Texture2D" id="18"]
+# Key texture
+
+[resource type="RectangleShape2D" id="19"]
+x = 50.0
+y = 60.0
+
+[resource type="Texture2D" id="20"]
+# Master key texture
+
+[resource type="RectangleShape2D" id="21"]
+x = 80.0
+y = 60.0
+
+[resource type="Texture2D" id="22"]
+# Window light texture
+
+[resource type="RectangleShape2D" id="23"]
+x = 100.0
+y = 60.0
+
+[resource type="RectangleShape2D" id="24"]
+x = 60.0
+y = 80.0

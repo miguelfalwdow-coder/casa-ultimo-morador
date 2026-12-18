@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="//uid=note_pickup"]
+
+[ext_resource type="Script" path="res://scenes/interactables/note_pickup.gd" id="1"]
+
+[node name="NotePickup" type="Area2D"]
+script = ExtResource("1")
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+animation = "idle"
+centered = true
+speed_scale = 0.5
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+shape = ExtResource("2")
+
+[node name="InteractionLabel" type="Label" parent="."]
+text = "[E] Ler"
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.5, 0.8, 1, 1)
+visible = false
+offset = Vector2(0, -50)
+mouse_filter = 0
+
+[node name="GlowEffect" type="CanvasModulate" parent="."]
+color = Color(0.5, 0.7, 1, 0)
+
+[node name="FloatTween" type="Tween" parent="."]
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="."]
+bus = "SFX"
+stream = ExtResource("3")
+
+[resource type="RectangleShape2D" id="2"]
+size = Vector2(32, 40)
+
+[resource type="AudioStreamOGGVorbis" id="3"]
+# note_pickup.ogg

@@ -1,0 +1,104 @@
+[gd_scene load_steps=3 format=3 uid="//uid=loading"]
+
+[ext_resource type="Script" path="res://scenes/ui/loading.gd" id="1"]
+
+[node name="Loading" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 1)
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+material = ExtResource("2")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+
+[node name="CenterContainer/VBox" type="VBoxContainer" parent="CenterContainer"]
+theme_override_constants/separation = 30
+size = Vector2(500, 200)
+
+[node name="CenterContainer/VBox/Title" type="Label" parent="CenterContainer/VBox"]
+text = "A CASA DO ÚLTIMO MORADOR"
+horizontal_alignment = 1
+font_size = 36
+font_color = Color(0.9, 0.7, 0.9, 1)
+
+[node name="CenterContainer/VBox/Subtitle" type="Label" parent="CenterContainer/VBox"]
+text = "Carregando..."
+horizontal_alignment = 1
+font_size = 18
+font_color = Color(0.6, 0.5, 0.6, 1)
+
+[node name="CenterContainer/VBox/ProgressContainer" type="VBoxContainer" parent="CenterContainer/VBox"]
+theme_override_constants/separation = 10
+size = Vector2(400, 40)
+
+[node name="CenterContainer/VBox/ProgressContainer/ProgressBar" type="ProgressBar" parent="CenterContainer/VBox/ProgressContainer"]
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+size = Vector2(400, 20)
+custom_styles/panel = ExtResource("3")
+custom_styles/progress = ExtResource("4")
+
+[node name="CenterContainer/VBox/ProgressContainer/ProgressText" type="Label" parent="CenterContainer/VBox/ProgressContainer"]
+text = "0%"
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.7, 0.6, 0.7, 1)
+
+[node name="CenterContainer/VBox/TipLabel" type="Label" parent="CenterContainer/VBox"]
+text = "Dica: A sanidade baixa atrai o Observador. Use lanternas e evite o escuro."
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.5, 0.45, 0.5, 1)
+autowrap_mode = 1
+
+[node name="CenterContainer/VBox/LoadingSpinner" type="TextureRect" parent="CenterContainer/VBox"]
+size = Vector2(64, 64)
+stretch_mode = 2
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+bus = "Music"
+autoplay = false
+stream = ExtResource("5")
+
+[resource type="ShaderMaterial" id="2"]
+shader = ExtResource("6")
+
+[resource type="StyleBoxFlat" id="3"]
+bg_color = Color(0.1, 0.05, 0.1, 0.9)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.3, 0.15, 0.3, 0.5)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0.3, 0.15, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[resource type="AudioStreamOGGVorbis" id="5"]
+# loading_music.ogg
+
+[resource type="Shader" id="6"]
+shader_type = canvas_item
+uniform float time;
+void fragment() {
+    vec2 uv = FRAGCOORD.xy / vec2(1280.0, 720.0);
+    float vig = 1.0 - smoothstep(0.3, 0.9, distance(uv, vec2(0.5))) * 0.6;
+    float pulse = sin(time * 2.0) * 0.05 + 0.95;
+    COLOR = vec4(0.0, 0.0, 0.0, vig * pulse);
+}

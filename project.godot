@@ -1,0 +1,79 @@
+; Engine configuration for "A Casa do Último Morador"
+config_version=4
+project_name="A Casa do Último Morador"
+project_id="casa-ultimo-morador"
+project_guid="5a8b9c2d-4f1e-4a3b-9c8d-7e6f5a4b3c2d"
+main_scene="res://scenes/main_menu.tscn"
+icon="res://assets/ui/icon.png"
+splash_images=["res://assets/ui/splash.png"]
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/test_width=1280
+window/size/test_height=720
+window/mode=3
+window/resizable=false
+rendering/quality/filters/texture_filter_nearest=true
+rendering/2d/default_clear_color=Color(0.05, 0.03, 0.05, 1)
+
+[rendering]
+rendering_method="gl_compatibility"
+rendering/2d/default_canvas_item_texture_filter=0
+rendering/2d/default_canvas_item_texture_repeat=0
+
+[input]
+action_ui_up="W", "Up"
+action_ui_down="S", "Down"
+action_ui_left="A", "Left"
+action_ui_right="D", "Right"
+action_interact="E", "Space", "Enter", "JOY_BUTTON_0"
+action_inventory="I", "Tab", "JOY_BUTTON_2"
+action_pause="Escape", "JOY_BUTTON_7"
+action_run="Shift", "JOY_BUTTON_5"
+
+[autoload]
+GameManager="res://autoloads/game_manager.gd"
+AudioManager="res://autoloads/audio_manager.gd"
+SaveManager="res://autoloads/save_manager.gd"
+SceneManager="res://autoloads/scene_manager.gd"
+InputManager="res://autoloads/input_manager.gd"
+NarrativeManager="res://autoloads/narrative_manager.gd"
+ObserverAI="res://autoloads/observer_ai.gd"
+
+[android]
+modules="org.godotengine.godot.GodotAudio,org.godotengine.godot.GodotCamera,org.godotengine.godot.GodotFiles,org.godotengine.godot.GodotLocation,org.godotengine.godot.GodotNotifications,org.godotengine.godot.GodotVibration"
+permissions="android.permission.INTERNET,android.permission.WRITE_EXTERNAL_STORAGE,android.permission.READ_EXTERNAL_STORAGE,android.permission.VIBRATE,android.permission.WAKE_LOCK"
+package="com.estudio.casaultimomorador"
+version_code=1
+version_name="1.0.0"
+orientation="landscape"
+keystore/debug="res://build/debug.keystore"
+keystore/release="res://build/release.keystore"
+export_presets="res://export_presets.cfg"
+
+[physics]
+common/physics_ticks_per_second=60
+2d/default_gravity=0
+
+[layers]
+2d/physics/layer_1="player"
+2d/physics/layer_2="walls"
+2d/physics/layer_3="interactables"
+2d/physics/layer_4="observer"
+2d/physics/layer_5="triggers"
+2d/render/layer_1="background"
+2d/render/layer_2="floor"
+2d/render/layer_3="walls"
+2d/render/layer_4="objects"
+2d/render/layer_5="player"
+2d/render/layer_6="effects"
+2d/render/layer_7="ui"
+
+[locale]
+locale/test_locale="pt_BR"
+locale/fallback_locale="pt_BR"
+
+[editor]
+editor/main_run_args=""
+editor/distraction_free_mode=false

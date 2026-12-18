@@ -1,0 +1,288 @@
+[gd_scene load_steps=3 format=3 uid="//uid=item_inspection"]
+
+[ext_resource type="Script" path="res://scenes/ui/item_inspection.gd" id="1"]
+
+[node name="ItemInspection" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+visible = false
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.9)
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+material = ExtResource("2")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+
+[node name="CenterContainer/Panel" type="Panel" parent="CenterContainer"]
+custom_styles/panel = ExtResource("3")
+size = Vector2(800, 550)
+
+[node name="CenterContainer/Panel/Content" type="VBoxContainer" parent="CenterContainer/Panel"]
+anchors_preset = 15
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 770.0
+offset_bottom = 520.0
+theme_override_constants/separation = 20
+
+[node name="CenterContainer/Panel/Content/Title" type="Label" parent="CenterContainer/Panel/Content"]
+text = "INSPECIONAR ITEM"
+horizontal_alignment = 1
+font_size = 32
+font_color = Color(0.9, 0.8, 0.9, 1)
+
+[node name="CenterContainer/Panel/Content/ItemName" type="Label" parent="CenterContainer/Panel/Content"]
+text = "Nome do Item"
+horizontal_alignment = 1
+font_size = 24
+font_color = Color(0.7, 0.9, 0.7, 1)
+
+[node name="CenterContainer/Panel/Content/ItemContainer" type="HBoxContainer" parent="CenterContainer/Panel/Content"]
+theme_override_constants/separation = 30
+
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView" type="SubViewportContainer" parent="CenterContainer/Panel/Content/ItemContainer"]
+size = Vector2(300, 300)
+custom_styles/panel = ExtResource("4")
+
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport" type="SubViewport" parent="CenterContainer/Panel/Content/ItemContainer/ModelView"]
+size = Vector2(300, 300)
+disable_3d = false
+canvas_cull_mask = 1
+
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D" type="Node3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport">
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D" type="Camera3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D">
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM" type="SpringArm3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D">
+spring_length = 2.0
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM/ItemModel" type="MeshInstance3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM">
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM/ItemModel/ROTATOR" type="Node3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM/ItemModel">
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM/ItemModel/ROTATOR/Mesh" type="CSGBox3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/Camera3D/SPRING_ARM/ItemModel/ROTATOR">
+size = Vector3(1, 1, 1)
+
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/WorldEnvironment" type="WorldEnvironment" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D">
+[node name="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D/DirectionalLight3D" type="DirectionalLight3D" parent="CenterContainer/Panel/Content/ItemContainer/ModelView/SubViewport/ItemScene3D">
+rotation_degrees = Vector3(-45, 45, 0)
+
+[node name="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel" type="VBoxContainer" parent="CenterContainer/Panel/Content/ItemContainer"]
+theme_override_constants/separation = 15
+size = Vector2(400, 300)
+
+[node name="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel/Description" type="RichTextLabel" parent="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel"]
+font_size = 18
+font_color = Color(0.85, 0.8, 0.85, 1)
+autowrap_mode = 1
+vertical_scroll_mode = 1
+fit_content = true
+custom_styles/normal = ExtResource("5")
+
+[node name="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel/Lore" type="RichTextLabel" parent="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel"]
+visible = false
+font_size = 16
+font_color = Color(0.7, 0.6, 0.8, 1)
+autowrap_mode = 1
+vertical_scroll_mode = 1
+fit_content = true
+custom_styles/normal = ExtResource("5")
+
+[node name="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel/Clue" type="RichTextLabel" parent="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel"]
+visible = false
+font_size = 16
+font_color = Color(0.9, 0.7, 0.4, 1)
+autowrap_mode = 1
+vertical_scroll_mode = 1
+fit_content = true
+custom_styles/normal = ExtResource("5")
+
+[node name="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel/UseHint" type="Label" parent="CenterContainer/Panel/Content/ItemContainer/DescriptionPanel"]
+visible = false
+text = "[i]Dica: Clique com botão direito para usar[/i]"
+horizontal_alignment = 1
+font_size = 14
+font_color = Color(0.5, 0.7, 0.5, 1)
+
+[node name="CenterContainer/Panel/Content/CloseBtn" type="Button" parent="CenterContainer/Panel/Content"]
+text = "FECHAR [ESC]"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+size = Vector2(200, 45)
+
+[node name="CenterContainer/Panel/Content/UseBtn" type="Button" parent="CenterContainer/Panel/Content"]
+text = "USAR ITEM"
+focus_mode = 2
+visible = false
+custom_styles/normal = ExtResource("9")
+custom_styles/hover = ExtResource("10")
+custom_styles/pressed = ExtResource("11")
+size = Vector2(200, 45)
+
+[node name="CenterContainer/Panel/Content/CombineBtn" type="Button" parent="CenterContainer/Panel/Content"]
+text = "COMBINAR"
+focus_mode = 2
+visible = false
+custom_styles/normal = ExtResource("12")
+custom_styles/hover = ExtResource("13")
+custom_styles/pressed = ExtResource("14")
+size = Vector2(200, 45)
+
+[resource type="ShaderMaterial" id="2"]
+shader = ExtResource("15")
+
+[resource type="StyleBoxFlat" id="3"]
+bg_color = Color(0.08, 0.04, 0.08, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.15, 0.3, 0.7)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 8)
+shadow_size = 20
+
+[resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0.05, 0.02, 0.05, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.2, 0.1, 0.2, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 0
+border_width_top = 0
+border_width_right = 0
+border_width_left = 0
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.15, 0.08, 0.15, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.2, 0.4, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.25, 0.12, 0.25, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.4, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="8"]
+bg_color = Color(0.2, 0.1, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.25, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="9"]
+bg_color = Color(0.1, 0.15, 0.1, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.7, 0.3, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="10"]
+bg_color = Color(0.15, 0.25, 0.15, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.9, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="11"]
+bg_color = Color(0.1, 0.2, 0.1, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.2, 0.6, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="12"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.3, 0.5, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="13"]
+bg_color = Color(0.15, 0.15, 0.25, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.5, 0.8, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="14"]
+bg_color = Color(0.12, 0.12, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.4, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="Shader" id="15"]
+shader_type = canvas_item
+uniform float time;
+void fragment() {
+    vec2 uv = FRAGCOORD.xy / vec2(1280.0, 720.0);
+    float vig = 1.0 - smoothstep(0.3, 0.8, distance(uv, vec2(0.5))) * 0.5;
+    float pulse = sin(time * 1.0) * 0.05 + 0.95;
+    COLOR = vec4(0.0, 0.0, 0.0, vig * pulse);
+}

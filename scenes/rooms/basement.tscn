@@ -1,0 +1,236 @@
+[gd_scene load_steps=5 format=3 uid="//uid=basement_room"]
+
+[ext_resource type="Script" path="res://scripts/rooms/basement.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/furniture_interactable.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/puzzle_mechanism.tscn" id="4"]
+
+[node name="BasementRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Floor" type="TileMap" parent="."]
+z_index = -50
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Walls" type="TileMap" parent="."]
+z_index = -10
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Furniture" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Furniture/Workbench" type="Sprite2D" parent="Furniture"]
+position = Vector2(-100, 20)
+texture = ExtResource("6")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Shelves" type="Sprite2D" parent="Furniture"]
+position = Vector2(100, -50)
+texture = ExtResource("7")
+scale = Vector2(2, 2)
+
+[node name="Furniture/StorageBoxes" type="Sprite2D" parent="Furniture"]
+position = Vector2(0, 60)
+texture = ExtResource("8")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Furnace" type="AnimatedSprite2D" parent="Furniture"]
+position = Vector2(-120, -60)
+scale = Vector2(2, 2)
+animation = "off"
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Decorations/Pipes" type="Sprite2D" parent="Decorations"]
+position = Vector2(150, -80)
+texture = ExtResource("9")
+scale = Vector2(1.5, 1.5)
+
+[node name="Decorations/Webs" type="Sprite2D" parent="Decorations"]
+position = Vector2(-150, 80)
+texture = ExtResource("10")
+scale = Vector2(2, 2)
+
+[node name="Interactables" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Interactables/WorkbenchInteract" type="Area2D" parent="Interactables"]
+position = Vector2(-100, 50)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/WorkbenchInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/WorkbenchInteract"]
+shape = ExtResource("11")
+
+[node name="Interactables/ResearchNotes" type="Area2D" parent="Interactables"]
+position = Vector2(-120, 40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/ResearchNotes/CollisionShape2D" type="CollisionShape2D" parent="Interactables/ResearchNotes"]
+shape = ExtResource("12")
+
+[node name="Interactables/ResearchNotes/Sprite" type="AnimatedSprite2D" parent="Interactables/ResearchNotes"]
+texture = ExtResource("13")
+scale = Vector2(1.3, 1.3)
+
+[node name="Interactables/RitualNotes" type="Area2D" parent="Interactables"]
+position = Vector2(-80, 40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/RitualNotes/CollisionShape2D" type="CollisionShape2D" parent="Interactables/RitualNotes"]
+shape = ExtResource("12")
+
+[node name="Interactables/RitualNotes/Sprite" type="AnimatedSprite2D" parent="Interactables/RitualNotes"]
+texture = ExtResource("14")
+scale = Vector2(1.3, 1.3)
+
+[node name="Interactables/PendantBox" type="Area2D" parent="Interactables"]
+position = Vector2(0, 90)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/PendantBox/CollisionShape2D" type="CollisionShape2D" parent="Interactables/PendantBox"]
+shape = ExtResource("15")
+
+[node name="Interactables/PendantBox/Sprite" type="AnimatedSprite2D" parent="Interactables/PendantBox"]
+texture = ExtResource("16")
+scale = Vector2(1.5, 1.5)
+animation = "closed"
+
+[node name="Interactables/StorageInteract" type="Area2D" parent="Interactables"]
+position = Vector2(100, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/StorageInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/StorageInteract"]
+shape = ExtResource("11")
+
+[node name="Interactables/EntityResearch" type="Area2D" parent="Interactables"]
+position = Vector2(120, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/EntityResearch/CollisionShape2D" type="CollisionShape2D" parent="Interactables/EntityResearch"]
+shape = ExtResource("12")
+
+[node name="Interactables/EntityResearch/Sprite" type="AnimatedSprite2D" parent="Interactables/EntityResearch"]
+texture = ExtResource("17")
+scale = Vector2(1.3, 1.3)
+
+[node name="Interactables/FurnaceInteract" type="Area2D" parent="Interactables"]
+position = Vector2(-120, -30)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/FurnaceInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/FurnaceInteract"]
+shape = ExtResource("18")
+
+[node name="Interactables/RitualPuzzle" type="Area2D" parent="Interactables"]
+position = Vector2(0, 0)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/RitualPuzzle/CollisionShape2D" type="CollisionShape2D" parent="Interactables/RitualPuzzle"]
+shape = ExtResource("19")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Lighting/AmbientLight" type="Light2D" parent="Lighting"]
+position = Vector2(0, 0)
+energy = 0.15
+range = 400.0
+color = Color(0.3, 0.25, 0.35, 1)
+
+[node name="Lighting/WorkbenchLight" type="Light2D" parent="Lighting"]
+position = Vector2(-100, 20)
+energy = 0.0
+range = 250.0
+color = Color(0.5, 0.4, 0.5, 1)
+enabled = false
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Triggers/ToKitchen" type="Area2D" parent="Triggers"]
+position = Vector2(0, -120)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToKitchen/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToKitchen"]
+shape = ExtResource("20")
+
+[resource type="TileSet" id="5"]
+# TileSet placeholder
+
+[resource type="Texture2D" id="6"]
+# Workbench texture
+
+[resource type="Texture2D" id="7"]
+# Shelves texture
+
+[resource type="Texture2D" id="8"]
+# Storage boxes texture
+
+[resource type="Texture2D" id="9"]
+# Pipes texture
+
+[resource type="Texture2D" id="10"]
+# Webs texture
+
+[resource type="RectangleShape2D" id="11"]
+x = 80.0
+y = 60.0
+
+[resource type="CircleShape2D" id="12"]
+radius = 24.0
+
+[resource type="Texture2D" id="13"]
+# Research notes texture
+
+[resource type="Texture2D" id="14"]
+# Ritual notes texture
+
+[resource type="RectangleShape2D" id="15"]
+x = 50.0
+y = 50.0
+
+[resource type="Texture2D" id="16"]
+# Box texture
+
+[resource type="Texture2D" id="17"]
+# Entity research texture
+
+[resource type="RectangleShape2D" id="18"]
+x = 60.0
+y = 60.0
+
+[resource type="RectangleShape2D" id="19"]
+x = 100.0
+y = 100.0
+
+[resource type="RectangleShape2D" id="20"]
+x = 100.0
+y = 60.0

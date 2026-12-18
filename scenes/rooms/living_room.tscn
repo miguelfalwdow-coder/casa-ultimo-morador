@@ -1,0 +1,220 @@
+[gd_scene load_steps=5 format=3 uid="//uid=living_room"]
+
+[ext_resource type="Script" path="res://scripts/rooms/living_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note_pickup.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/furniture_interactable.tscn" id="4"]
+
+[node name="LivingRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Floor" type="TileMap" parent="."]
+z_index = -50
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Walls" type="TileMap" parent="."]
+z_index = -10
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Furniture" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Furniture/Sofa" type="Sprite2D" parent="Furniture"]
+position = Vector2(-80, 40)
+texture = ExtResource("6")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Armchair" type="Sprite2D" parent="Furniture"]
+position = Vector2(80, 40)
+texture = ExtResource("7")
+scale = Vector2(1.8, 1.8)
+
+[node name="Furniture/CoffeeTable" type="Sprite2D" parent="Furniture"]
+position = Vector2(0, 60)
+texture = ExtResource("8")
+scale = Vector2(1.5, 1.5)
+
+[node name="Furniture/Bookshelf" type="Sprite2D" parent="Furniture"]
+position = Vector2(-140, -60)
+texture = ExtResource("9")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Fireplace" type="AnimatedSprite2D" parent="Furniture"]
+position = Vector2(140, -60)
+scale = Vector2(2, 2)
+animation = "unlit"
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Decorations/Painting1" type="Sprite2D" parent="Decorations"]
+position = Vector2(-100, -80)
+texture = ExtResource("10")
+scale = Vector2(1.5, 1.5)
+
+[node name="Decorations/Painting2" type="Sprite2D" parent="Decorations"]
+position = Vector2(100, -80)
+texture = ExtResource("11")
+scale = Vector2(1.5, 1.5)
+
+[node name="Decorations/Vase" type="Sprite2D" parent="Decorations"]
+position = Vector2(0, 80)
+texture = ExtResource("12")
+scale = Vector2(1.2, 1.2)
+
+[node name="Interactables" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Interactables/Diary1" type="Area2D" parent="Interactables"]
+position = Vector2(-140, -40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/Diary1/CollisionShape2D" type="CollisionShape2D" parent="Interactables/Diary1"]
+shape = ExtResource("13")
+
+[node name="Interactables/Diary1/Sprite" type="AnimatedSprite2D" parent="Interactables/Diary1"]
+texture = ExtResource("14")
+scale = Vector2(1.3, 1.3)
+
+[node name="Interactables/FireplaceInteract" type="Area2D" parent="Interactables"]
+position = Vector2(140, -30)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/FireplaceInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/FireplaceInteract"]
+shape = ExtResource("15")
+
+[node name="Interactables/SofaInteract" type="Area2D" parent="Interactables"]
+position = Vector2(-80, 60)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/SofaInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/SofaInteract"]
+shape = ExtResource("16")
+
+[node name="Interactables/CoffeeTableInteract" type="Area2D" parent="Interactables"]
+position = Vector2(0, 80)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/CoffeeTableInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/CoffeeTableInteract"]
+shape = ExtResource("16")
+
+[node name="Interactables/Painting1Interact" type="Area2D" parent="Interactables"]
+position = Vector2(-100, -60)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/Painting1Interact/CollisionShape2D" type="CollisionShape2D" parent="Interactables/Painting1Interact"]
+shape = ExtResource("17")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Lighting/AmbientLight" type="Light2D" parent="Lighting"]
+position = Vector2(0, 0)
+energy = 0.4
+range = 450.0
+color = Color(0.7, 0.65, 0.7, 1)
+
+[node name="Lighting/FireLight" type="Light2D" parent="Lighting"]
+position = Vector2(140, -60)
+energy = 0.0
+range = 200.0
+color = Color(1, 0.5, 0.2, 1)
+texture = ExtResource("18")
+enabled = false
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Triggers/ToEntrance" type="Area2D" parent="Triggers"]
+position = Vector2(0, 100)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToEntrance/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToEntrance"]
+shape = ExtResource("19")
+
+[node name="Triggers/ToHallway1" type="Area2D" parent="Triggers"]
+position = Vector2(0, -100)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToHallway1/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToHallway1"]
+shape = ExtResource("19")
+
+[node name="Triggers/ToStudy" type="Area2D" parent="Triggers"]
+position = Vector2(-150, 0)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToStudy/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToStudy"]
+shape = ExtResource("19")
+
+[resource type="TileSet" id="5"]
+# TileSet placeholder
+
+[resource type="Texture2D" id="6"]
+# Sofa texture
+
+[resource type="Texture2D" id="7"]
+# Armchair texture
+
+[resource type="Texture2D" id="8"]
+# Coffee table texture
+
+[resource type="Texture2D" id="9"]
+# Bookshelf texture
+
+[resource type="Texture2D" id="10"]
+# Painting 1 texture
+
+[resource type="Texture2D" id="11"]
+# Painting 2 texture
+
+[resource type="Texture2D" id="12"]
+# Vase texture
+
+[resource type="CircleShape2D" id="13"]
+radius = 24.0
+
+[resource type="Texture2D" id="14"]
+# Diary texture
+
+[resource type="RectangleShape2D" id="15"]
+x = 60.0
+y = 60.0
+
+[resource type="RectangleShape2D" id="16"]
+x = 80.0
+y = 40.0
+
+[resource type="RectangleShape2D" id="17"]
+x = 50.0
+y = 70.0
+
+[resource type="Texture2D" id="18"]
+# Fire light texture
+
+[resource type="RectangleShape2D" id="19"]
+x = 100.0
+y = 40.0

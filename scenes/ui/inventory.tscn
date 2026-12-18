@@ -1,0 +1,272 @@
+[gd_scene load_steps=4 format=3 uid="//uid=inventory_ui"]
+
+[ext_resource type="Script" path="res://scenes/ui/inventory.gd" id="1"]
+
+[node name="InventoryUI" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.85)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1230.0
+offset_bottom = 670.0
+theme_override_constants/separation = 20
+
+[node name="MainContainer/CategoryPanel" type="VBoxContainer" parent="MainContainer"]
+custom_styles/panel = ExtResource("2")
+size = Vector2(200, 0)
+
+[node name="MainContainer/CategoryPanel/Title" type="Label" parent="MainContainer/CategoryPanel"]
+text = "CATEGORIAS"
+horizontal_alignment = 1
+font_size = 20
+font_color = Color(0.8, 0.7, 0.8, 1)
+
+[node name="MainContainer/CategoryPanel/Separator" type="HSeparator" parent="MainContainer/CategoryPanel"]
+
+[node name="MainContainer/CategoryPanel/CategoryList" type="VBoxContainer" parent="MainContainer/CategoryPanel"]
+theme_override_constants/separation = 5
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnAll" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "TODOS"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnKeys" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "CHAVES"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnDocuments" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "DOCUMENTOS"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnPuzzle" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "PUZZLES"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnConsumables" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "CONSUMÍVEIS"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/CategoryPanel/CategoryList/BtnStory" type="Button" parent="MainContainer/CategoryPanel/CategoryList"]
+text = "HISTÓRIA"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="MainContainer/ItemPanel" type="VBoxContainer" parent="MainContainer"]
+size = Vector2(0, 0)
+
+[node name="MainContainer/ItemPanel/Title" type="Label" parent="MainContainer/ItemPanel"]
+text = "INVENTÁRIO"
+horizontal_alignment = 1
+font_size = 24
+font_color = Color(0.8, 0.7, 0.8, 1)
+
+[node name="MainContainer/ItemPanel/Separator" type="HSeparator" parent="MainContainer/ItemPanel"]
+
+[node name="MainContainer/ItemPanel/ItemList" type="ScrollContainer" parent="MainContainer/ItemPanel"]
+size = Vector2(0, 400)
+
+[node name="MainContainer/ItemPanel/ItemList/Grid" type="GridContainer" parent="MainContainer/ItemPanel/ItemList"]
+columns = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="MainContainer/ItemPanel/ItemDetails" type="VBoxContainer" parent="MainContainer/ItemPanel"]
+size = Vector2(0, 150)
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailTitle" type="Label" parent="MainContainer/ItemPanel/ItemDetails"]
+text = "Selecione um item"
+horizontal_alignment = 1
+font_size = 20
+font_color = Color(0.7, 0.6, 0.7, 1)
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailDesc" type="Label" parent="MainContainer/ItemPanel/ItemDetails"]
+text = ""
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.5, 0.4, 0.5, 1)
+autowrap_mode = 1
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailActions" type="HBoxContainer" parent="MainContainer/ItemPanel/ItemDetails"]
+theme_override_constants/separation = 10
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailActions/BtnUse" type="Button" parent="MainContainer/ItemPanel/ItemDetails/DetailActions"]
+text = "USAR"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+disabled = true
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailActions/BtnInspect" type="Button" parent="MainContainer/ItemPanel/ItemDetails/DetailActions"]
+text = "EXAMINAR"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+disabled = true
+
+[node name="MainContainer/ItemPanel/ItemDetails/DetailActions/BtnDrop" type="Button" parent="MainContainer/ItemPanel/ItemDetails/DetailActions"]
+text = "DESCARTAR"
+focus_mode = 2
+custom_styles/normal = ExtResource("6")
+custom_styles/hover = ExtResource("7")
+custom_styles/pressed = ExtResource("8")
+disabled = true
+
+[node name="CloseButton" type="Button" parent="."]
+anchors_preset = 13
+offset_left = 1130.0
+offset_top = 20.0
+offset_right = 1230.0
+offset_bottom = 70.0
+text = "FECHAR [TAB]"
+focus_mode = 2
+custom_styles/normal = ExtResource("3")
+custom_styles/hover = ExtResource("4")
+custom_styles/pressed = ExtResource("5")
+
+[node name="SanityDisplay" type="HBoxContainer" parent="."]
+anchors_preset = 10
+offset_left = 50.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 70.0
+
+[node name="SanityDisplay/Icon" type="TextureRect" parent="SanityDisplay"]
+texture = ExtResource("9")
+size = Vector2(32, 32)
+
+[node name="SanityDisplay/Label" type="Label" parent="SanityDisplay"]
+text = "SANIDADE: 100%"
+font_size = 18
+font_color = Color(0.3, 0.8, 0.3, 1)
+
+[node name="FlashlightDisplay" type="HBoxContainer" parent="."]
+anchors_preset = 12
+offset_left = 50.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 110.0
+
+[node name="FlashlightDisplay/Icon" type="TextureRect" parent="FlashlightDisplay"]
+texture = ExtResource("10")
+size = Vector2(32, 32)
+
+[node name="FlashlightDisplay/Label" type="Label" parent="FlashlightDisplay"]
+text = "LANTERNA: 100%"
+font_size = 18
+font_color = Color(0.3, 0.8, 1, 1)
+
+[resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.1, 0.05, 0.1, 0.95)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.3, 0.15, 0.3, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="3"]
+bg_color = Color(0.15, 0.08, 0.15, 0.8)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.4, 0.2, 0.4, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0.25, 0.12, 0.25, 0.9)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.6, 0.3, 0.6, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.2, 0.1, 0.2, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.5, 0.25, 0.5, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.3, 0.1, 0.1, 0.8)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.6, 0.3, 0.3, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.4, 0.15, 0.15, 0.9)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.8, 0.4, 0.4, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="StyleBoxFlat" id="8"]
+bg_color = Color(0.35, 0.12, 0.12, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_right = 1
+border_width_left = 1
+border_color = Color(0.7, 0.35, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[resource type="Texture2D" id="9"]
+# Sanity icon
+
+[resource type="Texture2D" id="10"]
+# Flashlight icon

@@ -1,0 +1,208 @@
+[gd_scene load_steps=5 format=3 uid="//uid=kitchen_room"]
+
+[ext_resource type="Script" path="res://scripts/rooms/kitchen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/furniture_interactable.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/door_locked.tscn" id="4"]
+
+[node name="KitchenRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Floor" type="TileMap" parent="."]
+z_index = -50
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Walls" type="TileMap" parent="."]
+z_index = -10
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Furniture" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Furniture/Counter" type="Sprite2D" parent="Furniture"]
+position = Vector2(0, -70)
+texture = ExtResource("6")
+scale = Vector2(2.5, 2)
+
+[node name="Furniture/Fridge" type="Sprite2D" parent="Furniture"]
+position = Vector2(-150, -80)
+texture = ExtResource("7")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Stove" type="Sprite2D" parent="Furniture"]
+position = Vector2(120, -80)
+texture = ExtResource("8")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Table" type="Sprite2D" parent="Furniture"]
+position = Vector2(0, 50)
+texture = ExtResource("9")
+scale = Vector2(2, 2)
+
+[node name="Furniture/Chairs" type="Node2D" parent="Furniture"]
+position = Vector2(0, 50)
+
+[node name="Furniture/Chairs/Chair1" type="Sprite2D" parent="Furniture/Chairs"]
+position = Vector2(-60, -20)
+texture = ExtResource("10")
+scale = Vector2(1.5, 1.5)
+
+[node name="Furniture/Chairs/Chair2" type="Sprite2D" parent="Furniture/Chairs"]
+position = Vector2(60, -20)
+texture = ExtResource("10")
+scale = Vector2(1.5, 1.5)
+flip_h = true
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Decorations/KnifeBlock" type="Sprite2D" parent="Decorations"]
+position = Vector2(-80, -60)
+texture = ExtResource("11")
+scale = Vector2(1.5, 1.5)
+
+[node name="Decorations/Pots" type="Sprite2D" parent="Decorations"]
+position = Vector2(80, -60)
+texture = ExtResource("12")
+scale = Vector2(1.5, 1.5)
+
+[node name="Interactables" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Interactables/FridgeInteract" type="Area2D" parent="Interactables"]
+position = Vector2(-150, -40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/FridgeInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/FridgeInteract"]
+shape = ExtResource("13")
+
+[node name="Interactables/CounterInteract" type="Area2D" parent="Interactables"]
+position = Vector2(0, -40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/CounterInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/CounterInteract"]
+shape = ExtResource("14")
+
+[node name="Interactables/StoveInteract" type="Area2D" parent="Interactables"]
+position = Vector2(120, -40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/StoveInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/StoveInteract"]
+shape = ExtResource("13")
+
+[node name="Interactables/TableInteract" type="Area2D" parent="Interactables"]
+position = Vector2(0, 70)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/TableInteract/CollisionShape2D" type="CollisionShape2D" parent="Interactables/TableInteract"]
+shape = ExtResource("14")
+
+[node name="Interactables/BasementDoor" type="Area2D" parent="Interactables"]
+position = Vector2(-150, 60)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/BasementDoor/CollisionShape2D" type="CollisionShape2D" parent="Interactables/BasementDoor"]
+shape = ExtResource("15")
+
+[node name="Interactables/BasementDoor/Sprite" type="AnimatedSprite2D" parent="Interactables/BasementDoor"]
+position = Vector2(0, -32)
+scale = Vector2(1.5, 1.5)
+animation = "closed"
+
+[node name="Interactables/NoteOnFridge" type="Area2D" parent="Interactables"]
+position = Vector2(-150, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/NoteOnFridge/CollisionShape2D" type="CollisionShape2D" parent="Interactables/NoteOnFridge"]
+shape = ExtResource("16")
+
+[node name="Interactables/NoteOnFridge/Sprite" type="AnimatedSprite2D" parent="Interactables/NoteOnFridge"]
+texture = ExtResource("17")
+scale = Vector2(1.2, 1.2)
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Lighting/AmbientLight" type="Light2D" parent="Lighting"]
+position = Vector2(0, 0)
+energy = 0.35
+range = 450.0
+color = Color(0.65, 0.6, 0.65, 1)
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Triggers/ToHallway2" type="Area2D" parent="Triggers"]
+position = Vector2(150, 0)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/ToHallway2/CollisionShape2D" type="CollisionShape2D" parent="Triggers/ToHallway2"]
+shape = ExtResource("18")
+
+[resource type="TileSet" id="5"]
+# TileSet placeholder
+
+[resource type="Texture2D" id="6"]
+# Counter texture
+
+[resource type="Texture2D" id="7"]
+# Fridge texture
+
+[resource type="Texture2D" id="8"]
+# Stove texture
+
+[resource type="Texture2D" id="9"]
+# Table texture
+
+[resource type="Texture2D" id="10"]
+# Chair texture
+
+[resource type="Texture2D" id="11"]
+# Knife block texture
+
+[resource type="Texture2D" id="12"]
+# Pots texture
+
+[resource type="RectangleShape2D" id="13"]
+x = 60.0
+y = 60.0
+
+[resource type="RectangleShape2D" id="14"]
+x = 120.0
+y = 40.0
+
+[resource type="RectangleShape2D" id="15"]
+x = 48.0
+y = 80.0
+
+[resource type="CircleShape2D" id="16"]
+radius = 24.0
+
+[resource type="Texture2D" id="17"]
+# Note texture
+
+[resource type="RectangleShape2D" id="18"]
+x = 80.0
+y = 100.0

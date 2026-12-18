@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://autoloads/TransitionManager.gd" id="1"]
+
+[sub_resource type="Shader" id="Shader_1"]
+shader_type = canvas_item
+uniform float progress : hint_range(0, 1)
+uniform vec4 transition_color : source_color
+
+void fragment() {
+    float alpha = smoothstep(0.0, 1.0, progress);
+    COLOR = mix(COLOR, transition_color, alpha);
+}
+
+[sub_resource type="Shader" id="Shader_2"]
+shader_type = canvas_item
+uniform float progress : hint_range(0, 1)
+uniform vec2 center
+uniform vec4 transition_color : source_color
+
+void fragment() {
+    vec2 uv = FRAGCOORD.xy / vec2(1280.0, 720.0);
+    float dist = distance(uv, center / vec2(1280.0, 720.0));
+    float radius = 0.7 * (1.0 - progress);
+    float alpha = smoothstep(radius - 0.02, radius, dist);
+    COLOR = mix(COLOR, transition_color, alpha);
+}
+
+[node name="SceneTransition" type="ColorRect"]
+script = ExtResource("1")
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+
+[node name="TransitionShader" type="ShaderMaterial" parent="."]
+shader = SubResource("Shader_1")
+
+[node name="IrisTransition" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+
+[node name="IrisShader" type="ShaderMaterial" parent="IrisTransition"]
+shader = SubResource("Shader_2")

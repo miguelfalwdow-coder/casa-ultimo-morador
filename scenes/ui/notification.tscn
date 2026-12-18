@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="//uid=notification"]
+
+[ext_resource type="Script" path="res://scenes/ui/notification.gd" id="1"]
+
+[node name="Notification" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+visible = false
+mouse_filter = 0
+
+[node name="Container" type="VBoxContainer" parent="."]
+anchors_preset = 11
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 500.0
+theme_override_constants/separation = 10
+
+[resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.1, 0.05, 0.1, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.2, 0.4, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 3)
+shadow_size = 10

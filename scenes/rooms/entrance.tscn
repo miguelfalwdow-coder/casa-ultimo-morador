@@ -1,0 +1,131 @@
+[gd_scene load_steps=5 format=3 uid="//uid=entrance_room"]
+
+[ext_resource type="Script" path="res://scripts/rooms/entrance_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/door_main.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/item_pickup.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/note_pickup.tscn" id="4"]
+
+[node name="EntranceRoom" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Floor" type="TileMap" parent="."]
+z_index = -50
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Walls" type="TileMap" parent="."]
+z_index = -10
+tile_set = ExtResource("5")
+position = Vector2(-200, -100)
+
+[node name="Decorations" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Decorations/Rug" type="Sprite2D" parent="Decorations"]
+position = Vector2(0, 20)
+texture = ExtResource("6")
+scale = Vector2(1.2, 1.2)
+
+[node name="Decorations/Plant" type="Sprite2D" parent="Decorations"]
+position = Vector2(-120, -60)
+texture = ExtResource("7")
+scale = Vector2(1.5, 1.5)
+
+[node name="Decorations/Plant2" type="Sprite2D" parent="Decorations"]
+position = Vector2(120, -60)
+texture = ExtResource("7")
+scale = Vector2(1.5, 1.5)
+flip_h = true
+
+[node name="Interactables" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Interactables/MainDoor" type="Area2D" parent="Interactables"]
+position = Vector2(0, -100)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/MainDoor/CollisionShape2D" type="CollisionShape2D" parent="Interactables/MainDoor"]
+shape = ExtResource("8")
+
+[node name="Interactables/MainDoor/Sprite" type="AnimatedSprite2D" parent="Interactables/MainDoor"]
+position = Vector2(0, -32)
+scale = Vector2(2, 2)
+animation = "closed"
+
+[node name="Interactables/HouseKey" type="Area2D" parent="Interactables"]
+position = Vector2(-80, 40)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/HouseKey/CollisionShape2D" type="CollisionShape2D" parent="Interactables/HouseKey"]
+shape = ExtResource("9")
+
+[node name="Interactables/HouseKey/Sprite" type="AnimatedSprite2D" parent="Interactables/HouseKey"]
+texture = ExtResource("10")
+scale = Vector2(1.5, 1.5)
+
+[node name="Interactables/WelcomeNote" type="Area2D" parent="Interactables"]
+position = Vector2(60, -20)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Interactables/WelcomeNote/CollisionShape2D" type="CollisionShape2D" parent="Interactables/WelcomeNote"]
+shape = ExtResource("9")
+
+[node name="Interactables/WelcomeNote/Sprite" type="AnimatedSprite2D" parent="Interactables/WelcomeNote"]
+texture = ExtResource("11")
+scale = Vector2(1.2, 1.2)
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = 20
+
+[node name="Lighting/AmbientLight" type="Light2D" parent="Lighting"]
+position = Vector2(0, 0)
+energy = 0.3
+range = 400.0
+color = Color(0.8, 0.75, 0.8, 1)
+
+[node name "Triggers" type="Node2D" parent="."]
+
+[node name="Triggers/RoomExit" type="Area2D" parent="Triggers"]
+position = Vector2(0, 80)
+monitoring = true
+monitorable = false
+collision_layer = 0
+collision_mask = 1
+
+[node name="Triggers/RoomExit/CollisionShape2D" type="CollisionShape2D" parent="Triggers/RoomExit"]
+shape = ExtResource("12")
+
+[resource type="TileSet" id="5"]
+# TileSet placeholder
+
+[resource type="Texture2D" id="6"]
+# Rug texture
+
+[resource type="Texture2D" id="7"]
+# Plant texture
+
+[resource type="RectangleShape2D" id="8"]
+x = 48.0
+y = 64.0
+
+[resource type="CircleShape2D" id="9"]
+radius = 24.0
+
+[resource type="Texture2D" id="10"]
+# Key texture
+
+[resource type="Texture2D" id="11"]
+# Note texture
+
+[resource type="RectangleShape2D" id="12"]
+x = 100.0
+y = 40.0

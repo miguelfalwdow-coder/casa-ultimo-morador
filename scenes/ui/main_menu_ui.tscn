@@ -1,0 +1,263 @@
+[gd_scene load_steps=3 format=3 uid="//uid=main_menu_ui"]
+
+[ext_resource type="Script" path="res://scenes/ui/main_menu_ui.gd" id="1"]
+
+[node name="MainMenuUI" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+anchors_preset = 15
+stretch_mode = 2
+texture = ExtResource("2")
+modulate = Color(1, 1, 1, 0.3)
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+material = ExtResource("3")
+
+[node name="TitleContainer" type="CenterContainer" parent="."]
+anchors_preset = 10
+offset_left = 0.0
+offset_top = 80.0
+offset_right = 1280.0
+offset_bottom = 220.0
+
+[node name="TitleContainer/Title" type="Label" parent="TitleContainer"]
+text = "[rainbow font_size=72]A CASA DO[/rainbow]\n[rainbow font_size=72]ÚLTIMO MORADOR[/rainbow]"
+horizontal_alignment = 1
+font_size = 72
+font_color = Color(0.9, 0.7, 0.9, 1)
+autowrap_mode = 1
+
+[node name="SubtitleContainer" type="CenterContainer" parent="."]
+anchors_preset = 10
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 270.0
+
+[node name="SubtitleContainer/Subtitle" type="Label" parent="SubtitleContainer"]
+text = "\"A casa não esquece. A casa não perdoa. A casa apenas... espera.\""
+horizontal_alignment = 1
+font_size = 20
+font_color = Color(0.6, 0.4, 0.6, 1)
+autowrap_mode = 1
+
+[node name="ButtonsContainer" type="CenterContainer" parent="."]
+anchors_preset = 14
+offset_left = 200.0
+offset_top = 300.0
+offset_right = 1080.0
+offset_bottom = 680.0
+
+[node name="ButtonsContainer/VBox" type="VBoxContainer" parent="ButtonsContainer"]
+theme_override_constants/separation = 20
+size = Vector2(400, 350)
+
+[node name="ButtonsContainer/VBox/NewGameBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "NOVO JOGO"
+focus_mode = 2
+custom_styles/normal = ExtResource("4")
+custom_styles/hover = ExtResource("5")
+custom_styles/pressed = ExtResource("6")
+size = Vector2(400, 60)
+
+[node name="ButtonsContainer/VBox/ContinueBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "CONTINUAR"
+focus_mode = 2
+custom_styles/normal = ExtResource("4")
+custom_styles/hover = ExtResource("5")
+custom_styles/pressed = ExtResource("6")
+size = Vector2(400, 60)
+disabled = true
+
+[node name="ButtonsContainer/VBox/LoadGameBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "CARREGAR JOGO"
+focus_mode = 2
+custom_styles/normal = ExtResource("4")
+custom_styles/hover = ExtResource("5")
+custom_styles/pressed = ExtResource("6")
+size = Vector2(400, 60)
+
+[node name="ButtonsContainer/VBox/SettingsBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "CONFIGURAÇÕES"
+focus_mode = 2
+custom_styles/normal = ExtResource("4")
+custom_styles/hover = ExtResource("5")
+custom_styles/pressed = ExtResource("6")
+size = Vector2(400, 60)
+
+[node name="ButtonsContainer/VBox/CreditsBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "CRÉDITOS"
+focus_mode = 2
+custom_styles/normal = ExtResource("7")
+custom_styles/hover = ExtResource("8")
+custom_styles/pressed = ExtResource("9")
+size = Vector2(400, 60)
+
+[node name="ButtonsContainer/VBox/QuitBtn" type="Button" parent="ButtonsContainer/VBox"]
+text = "SAIR"
+focus_mode = 2
+custom_styles/normal = ExtResource("10")
+custom_styles/hover = ExtResource("11")
+custom_styles/pressed = ExtResource("12")
+size = Vector2(400, 60)
+
+[node name="VersionLabel" type="Label" parent="."]
+anchors_preset = 12
+offset_left = 20.0
+offset_top = 680.0
+offset_right = 300.0
+offset_bottom = 710.0
+text = "v1.0.0 | Godot 4.3"
+horizontal_alignment = 0
+font_size = 14
+font_color = Color(0.4, 0.3, 0.4, 1)
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+bus = "Music"
+autoplay = false
+stream = ExtResource("13")
+
+[resource type="Texture2D" id="2"]
+# menu_background.png
+
+[resource type="ShaderMaterial" id="3"]
+shader = ExtResource("14")
+
+[resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0.12, 0.06, 0.12, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.2, 0.4, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 5)
+shadow_size = 15
+
+[resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.2, 0.1, 0.2, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.4, 0.7, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.7)
+shadow_offset = Vector2(0, 8)
+shadow_size = 20
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.15, 0.08, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.25, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.1, 0.1, 0.15, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.3, 0.5, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="8"]
+bg_color = Color(0.15, 0.15, 0.25, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.5, 0.5, 0.8, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="9"]
+bg_color = Color(0.12, 0.12, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.4, 0.6, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="10"]
+bg_color = Color(0.2, 0.05, 0.05, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.6, 0.2, 0.2, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="11"]
+bg_color = Color(0.3, 0.08, 0.08, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.8, 0.3, 0.3, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="StyleBoxFlat" id="12"]
+bg_color = Color(0.25, 0.06, 0.06, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.25, 0.25, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[resource type="AudioStreamOGGVorbis" id="13"]
+# menu_music.ogg
+
+[resource type="Shader" id="14"]
+shader_type = canvas_item
+uniform float time;
+uniform sampler2D noise_texture;
+void fragment() {
+    vec2 uv = FRAGCOORD.xy / vec2(1280.0, 720.0);
+    float vig = 1.0 - smoothstep(0.3, 0.9, distance(uv, vec2(0.5))) * 0.5;
+    float pulse = sin(time * 0.5) * 0.02 + 0.98;
+    float noise = texture(noise_texture, uv * 10.0 + time * 0.1).r * 0.05;
+    COLOR = vec4(0.0, 0.0, 0.0, (vig + noise) * pulse);
+}

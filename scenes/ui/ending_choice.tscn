@@ -1,0 +1,272 @@
+[gd_scene load_steps=3 format=3 uid="//uid=ending_choice"]
+
+[ext_resource type="Script" path="res://scenes/ui/ending_choice.gd" id="1"]
+
+[node name="EndingChoice" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.95)
+
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0, 0, 0, 0)
+material = ExtResource("2")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+
+[node name="CenterContainer/VBox" type="VBoxContainer" parent="CenterContainer"]
+theme_override_constants/separation = 30
+
+[node name="CenterContainer/VBox/Title" type="Label" parent="CenterContainer/VBox"]
+text = "A ESCOLHA FINAL"
+horizontal_alignment = 1
+font_size = 42
+font_color = Color(0.9, 0.8, 0.9, 1)
+
+[node name="CenterContainer/VBox/Subtitle" type="Label" parent="CenterContainer/VBox"]
+text = "Três caminhos. Um destino. O que você escolhe?"
+horizontal_alignment = 1
+font_size = 20
+font_color = Color(0.6, 0.5, 0.6, 1)
+
+[node name="CenterContainer/VBox/Separator" type="HSeparator" parent="CenterContainer/VBox"]
+
+[node name="CenterContainer/VBox/ChoiceContainer" type="HBoxContainer" parent="CenterContainer/VBox"]
+theme_override_constants/separation = 40
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer"]
+theme_override_constants/separation = 15
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame" type="Panel" parent="CenterContainer/VBox/ChoiceContainer/Choice1"]
+custom_styles/panel = ExtResource("3")
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer/Choice1/Frame"]
+anchors_preset = 15
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 380.0
+theme_override_constants/separation = 10
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content/Icon" type="TextureRect" parent="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content"]
+texture = ExtResource("4")
+size = Vector2(80, 80)
+stretch_mode = 2
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content/Title" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content"]
+text = "FUGIR"
+horizontal_alignment = 1
+font_size = 28
+font_color = Color(0.3, 0.9, 0.3, 1)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content/Desc" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content"]
+text = "Use a Chave Mestra para abrir a porta principal e correr para a liberdade.\n\nMas escapar fisicamente não significa que você entendeu o que aconteceu aqui.\n\nO Observador pode não deixar você ir tão facilmente."
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.7, 0.6, 0.7, 1)
+autowrap_mode = 1
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content/BtnChoose1" type="Button" parent="CenterContainer/VBox/ChoiceContainer/Choice1/Frame/Content"]
+text = "ESCOLHER ESTE CAMINHO"
+focus_mode = 2
+custom_styles/normal = ExtResource("5")
+custom_styles/hover = ExtResource("6")
+custom_styles/pressed = ExtResource("7")
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer"]
+theme_override_constants/separation = 15
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame" type="Panel" parent="CenterContainer/VBox/ChoiceContainer/Choice2"]
+custom_styles/panel = ExtResource("3")
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer/Choice2/Frame"]
+anchors_preset = 15
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 380.0
+theme_override_constants/separation = 10
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content/Icon" type="TextureRect" parent="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content"]
+texture = ExtResource("7")
+size = Vector2(80, 80)
+stretch_mode = 2
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content/Title" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content"]
+text = "O SEGREDO DE ELIAS"
+horizontal_alignment = 1
+font_size = 24
+font_color = Color(0.3, 0.6, 0.9, 1)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content/Desc" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content"]
+text = "Reúna todas as pistas e pronuncie o nome verdadeiro: MNEMOSYNE.\n\nDescubra a verdade sobre Elias, Maria e a natureza do Observador.\n\nRequer: Todos os 6 documentos + Pingente de Elias."
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.7, 0.6, 0.7, 1)
+autowrap_mode = 1
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content/BtnChoose2" type="Button" parent="CenterContainer/VBox/ChoiceContainer/Choice2/Frame/Content"]
+text = "ESCOLHER ESTE CAMINHO"
+focus_mode = 2
+custom_styles/normal = ExtResource("5")
+custom_styles/hover = ExtResource("6")
+custom_styles/pressed = ExtResource("7")
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer"]
+theme_override_constants/separation = 15
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame" type="Panel" parent="CenterContainer/VBox/ChoiceContainer/Choice3"]
+custom_styles/panel = ExtResource("3")
+size = Vector2(300, 400)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content" type="VBoxContainer" parent="CenterContainer/VBox/ChoiceContainer/Choice3/Frame"]
+anchors_preset = 15
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 380.0
+theme_override_constants/separation = 10
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content/Icon" type="TextureRect" parent="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content"]
+texture = ExtResource("8")
+size = Vector2(80, 80)
+stretch_mode = 2
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content/Title" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content"]
+text = "O ÚLTIMO MORADOR"
+horizontal_alignment = 1
+font_size = 28
+font_color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content/Desc" type="Label" parent="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content"]
+text = "Sente na cadeira. Aceite o fardo. Torne-se a nova âncora.\n\nO Observador cumpre seu objetivo. A casa ganha um novo morador.\n\nO final mais sombrio. A verdade final sobre o título do jogo."
+horizontal_alignment = 1
+font_size = 16
+font_color = Color(0.7, 0.6, 0.7, 1)
+autowrap_mode = 1
+
+[node name="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content/BtnChoose3" type="Button" parent="CenterContainer/VBox/ChoiceContainer/Choice3/Frame/Content"]
+text = "ESCOLHER ESTE CAMINHO"
+focus_mode = 2
+custom_styles/normal = ExtResource("9")
+custom_styles/hover = ExtResource("10")
+custom_styles/pressed = ExtResource("11")
+
+[resource type="ShaderMaterial" id="2"]
+shader = ExtResource("12")
+
+[resource type="StyleBoxFlat" id="3"]
+bg_color = Color(0.1, 0.05, 0.1, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.15, 0.3, 0.5)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 5)
+shadow_size = 15
+
+[resource type="Texture2D" id="4"]
+# Escape icon (door)
+
+[resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.1, 0.15, 0.1, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.3, 0.7, 0.3, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.15, 0.25, 0.15, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.4, 0.9, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.1, 0.2, 0.1, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.2, 0.6, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="Texture2D" id="7"]
+# Truth icon (eye/book)
+
+[resource type="Texture2D" id="8"]
+# Accept icon (chair/shackles)
+
+[resource type="StyleBoxFlat" id="9"]
+bg_color = Color(0.25, 0.1, 0.1, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.7, 0.3, 0.3, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="10"]
+bg_color = Color(0.35, 0.15, 0.15, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.9, 0.4, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="StyleBoxFlat" id="11"]
+bg_color = Color(0.3, 0.12, 0.12, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_right = 2
+border_width_left = 2
+border_color = Color(0.8, 0.3, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[resource type="Shader" id="12"]
+shader_type = canvas_item
+uniform float time;
+void fragment() {
+    vec2 uv = FRAGCOORD.xy / vec2(1280.0, 720.0);
+    float vig = 1.0 - smoothstep(0.3, 0.8, distance(uv, vec2(0.5))) * 0.6;
+    float pulse = sin(time * 2.0) * 0.1 + 0.9;
+    COLOR = vec4(0.0, 0.0, 0.0, vig * pulse);
+}
