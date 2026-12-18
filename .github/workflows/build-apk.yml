@@ -1,0 +1,27 @@
+
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: firebelley/godot-export@v6
+        with:
+          godot_version: 4.3
+          export_name: Android
+          export_path: build/A-Casa-do-Ultimo-Morador.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: A-Casa-do-Ultimo-Morador
+          path: build/A-Casa-do-Ultimo-Morador.apk
